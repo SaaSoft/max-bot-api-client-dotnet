@@ -28,7 +28,7 @@ dotnet add package SaaSoft.MAX.Bot
 
 ### Через PackageReference
 ```xml
-<PackageReference Include="SaaSoft.MAX.Bot" Version="1.2.2" />
+<PackageReference Include="SaaSoft.MAX.Bot" Version="1.3.0" />
 ```
 
 ## Быстрый старт

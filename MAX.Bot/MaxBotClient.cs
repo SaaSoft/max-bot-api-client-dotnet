@@ -426,23 +426,6 @@ public class MaxBotClient : IMaxBotClient
         return await SendRequestAsync<BaseResponse>(HttpMethod.Delete, $"/messages?message_id={messageId}", null, cancellationToken);
     }
 
-    public async Task<GetChatsResponse> GetChatsAsync(GetChatsRequest request, CancellationToken cancellationToken = default)
-    {
-        var queryParams = new Dictionary<string, string>();
-
-        if (request.Count.HasValue)
-            queryParams["count"] = request.Count.Value.ToString();
-
-        if (request.Marker.HasValue)
-            queryParams["marker"] = request.Marker.Value.ToString();
-
-        var queryString = queryParams.Any()
-            ? "?" + string.Join("&", queryParams.Select(kvp => $"{kvp.Key}={HttpUtility_UrlEncode(kvp.Value)}"))
-            : "";
-
-        return await SendRequestAsync<GetChatsResponse>(HttpMethod.Get, $"/chats{queryString}", null, cancellationToken);
-    }
-
     public async Task<Chat> GetChatByIdAsync(long chatId, CancellationToken cancellationToken = default)
     {
         return await SendRequestAsync<Chat>(

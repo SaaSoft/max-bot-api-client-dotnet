@@ -249,13 +249,6 @@ try
     }
 
     temp.Log($"Готово. Логи и вложения: {temp.SessionDirectory}");
-    var responseChats = await maxApiClient.GetChatsAsync(new GetChatsRequest()
-    {
-        Count = 1,
-        Marker = null,
-    });
-    TempSession.Write($"Получено {responseChats?.Chats?.Length} чатов:");
-
     TempSession.Write("Вызываем GetChatByIdAsync...");
     var responseChat = await maxApiClient.GetChatByIdAsync(C_TEST_CHAT_ID);
     TempSession.Write($"Получен чат: id={responseChat.ChatId}, title={responseChat.Title}, type={responseChat.Type}, status={responseChat.Status}");

@@ -23,7 +23,7 @@ dotnet add package SaaSoft.MAX.Bot
 
 ### Через PackageReference
 ```xml
-<PackageReference Include="SaaSoft.MAX.Bot" Version="1.2.2" />
+<PackageReference Include="SaaSoft.MAX.Bot" Version="1.3.0" />
 ```
 
 ### Сертификаты Минцифры
@@ -198,7 +198,6 @@ Console.WriteLine($"Получено {content.Length} байт");
 
 | Метод | Описание | Ссылка | Статус |
 |-------|----------|--------|--------|
-| GET | Получение списка всех групповых чатов | `GET/chats` | ✅ |
 | GET | Получение информации о групповом чате | `GET/chats/-chatId-` | ✅ |
 | PATCH | Изменение информации о групповом чате | `PATCH/chats/-chatId-` | ✅ |
 | DEL | Удаление группового чата | `DELETE/chats/-chatId-` | ✅ |

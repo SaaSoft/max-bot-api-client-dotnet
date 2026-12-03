@@ -20,10 +20,10 @@ public sealed class UpdateJsonConverter : JsonConverter<Update>
 
         return updateType switch
         {
-            UpdateTypes.BotAdded => ReadBotAdded(root, options),
+            UpdateTypes.BotAdded => ReadBotAdded(root),
             UpdateTypes.BotStarted => ReadBotStarted(root, options),
             UpdateTypes.BotStopped => ReadBotStopped(root, options),
-            UpdateTypes.BotRemoved => ReadBotRemoved(root, options),
+            UpdateTypes.BotRemoved => ReadBotRemoved(root),
             UpdateTypes.ChatTitleChanged => ReadChatTitleChanged(root, options),
             UpdateTypes.DialogCleared => ReadDialogCleared(root, options),
             UpdateTypes.DialogMuted => ReadDialogMuted(root, options),
@@ -47,7 +47,7 @@ public sealed class UpdateJsonConverter : JsonConverter<Update>
         switch (value)
         {
             case BotAddedToChatUpdate update:
-                WriteChatUserChannelFields(writer, update.ChatId, update.User, update.IsChannel, options);
+                WriteChatChannelFields(writer, update.ChatId, update.IsChannel);
                 break;
             case BotStartedUpdate update:
                 WriteChatUserFields(writer, update.ChatId, update.User, options);
@@ -59,7 +59,7 @@ public sealed class UpdateJsonConverter : JsonConverter<Update>
                 WriteStringIfNotNull(writer, "user_locale", update.UserLocale);
                 break;
             case BotRemovedFromChatUpdate update:
-                WriteChatUserChannelFields(writer, update.ChatId, update.User, update.IsChannel, options);
+                WriteChatChannelFields(writer, update.ChatId, update.IsChannel);
                 break;
             case ChatTitleChangedUpdate update:
                 WriteChatUserFields(writer, update.ChatId, update.User, options);
@@ -120,12 +120,11 @@ public sealed class UpdateJsonConverter : JsonConverter<Update>
         });
     }
 
-    private static BotAddedToChatUpdate ReadBotAdded(JsonElement root, JsonSerializerOptions options)
+    private static BotAddedToChatUpdate ReadBotAdded(JsonElement root)
     {
         return FillBase(root, new BotAddedToChatUpdate
         {
             ChatId = GetInt64(root, "chat_id"),
-            User = DeserializeProperty<User>(root, "user", options),
             IsChannel = GetBoolean(root, "is_channel")
         });
     }
@@ -151,12 +150,11 @@ public sealed class UpdateJsonConverter : JsonConverter<Update>
         });
     }
 
-    private static BotRemovedFromChatUpdate ReadBotRemoved(JsonElement root, JsonSerializerOptions options)
+    private static BotRemovedFromChatUpdate ReadBotRemoved(JsonElement root)
     {
         return FillBase(root, new BotRemovedFromChatUpdate
         {
             ChatId = GetInt64(root, "chat_id"),
-            User = DeserializeProperty<User>(root, "user", options),
             IsChannel = GetBoolean(root, "is_channel")
         });
     }
@@ -335,6 +333,12 @@ public sealed class UpdateJsonConverter : JsonConverter<Update>
     {
         writer.WriteNumber("chat_id", chatId);
         WriteObject(writer, "user", user, options);
+    }
+
+    private static void WriteChatChannelFields(Utf8JsonWriter writer, long chatId, bool isChannel)
+    {
+        writer.WriteNumber("chat_id", chatId);
+        writer.WriteBoolean("is_channel", isChannel);
     }
 
     private static void WriteChatUserChannelFields(Utf8JsonWriter writer, long chatId, User? user, bool isChannel, JsonSerializerOptions options)
