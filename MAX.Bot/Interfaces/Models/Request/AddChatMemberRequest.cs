@@ -18,4 +18,13 @@ public record AddChatMemberRequest
     /// </summary>
     [JsonPropertyName("user_ids")]
     required public long[] UserIds { get; set; }
+
+    public void Validate()
+    {
+        if (UserIds is null || UserIds.Length == 0)
+            throw new ArgumentException("Список user_ids не должен быть пустым.", nameof(UserIds));
+
+        if (UserIds.Length > 100)
+            throw new ArgumentException("В одном запросе можно передать максимум 100 идентификаторов.", nameof(UserIds));
+    }
 }

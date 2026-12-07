@@ -14,6 +14,12 @@ public record BaseResponse
     public bool Success { get; set; }
 
     /// <summary>
+    /// Код ошибки
+    /// </summary>
+    [JsonPropertyName("code")]
+    public string? Code { get; set; }
+
+    /// <summary>
     /// Объяснительное сообщение, если результат не был успешным
     /// </summary>
     [JsonPropertyName("message")]

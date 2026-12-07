@@ -155,14 +155,6 @@ public interface IMaxBotClient
     Task<BaseResponse> DeleteMessageByIdAsync(string messageId, CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// Получить список чатов
-    /// </summary>
-    /// <param name="request">Запрос на получение чатов</param>
-    /// <param name="cancellationToken">Токен отмены операции</param>
-    /// <returns>Ответ со списком чатов</returns>
-    Task<GetChatsResponse> GetChatsAsync(GetChatsRequest request, CancellationToken cancellationToken = default);
-
-    /// <summary>
     /// Получить информацию о групповом чате по идентификатору
     /// </summary>
     /// <param name="chatId">Идентификатор запрашиваемого чата</param>
@@ -280,12 +272,12 @@ public interface IMaxBotClient
     Task<BaseResponse> DeleteChatMemberAsync(DeleteChatMemberRequest request, CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// Добавить участника в чат
+    /// Добавить участников в чат
     /// </summary>
-    /// <param name="request">Запрос на добавление участника</param>
+    /// <param name="request">Запрос на добавление участников</param>
     /// <param name="cancellationToken">Токен отмены операции</param>
-    /// <returns>Базовый ответ операции</returns>
-    Task<BaseResponse> AddChatMemberAsync(AddChatMemberRequest request, CancellationToken cancellationToken = default);
+    /// <returns>Результат добавления участников</returns>
+    Task<AddChatMembersResponse> AddChatMemberAsync(AddChatMemberRequest request, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Загрузить файл и получить токен вложения

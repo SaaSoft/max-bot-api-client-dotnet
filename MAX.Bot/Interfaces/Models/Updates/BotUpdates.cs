@@ -19,12 +19,6 @@ public record BotAddedToChatUpdate : Update
     public long ChatId { get; set; }
 
     /// <summary>
-    /// Пользователь, добавивший бота в чат
-    /// </summary>
-    [JsonPropertyName("user")]
-    public User? User { get; set; }
-
-    /// <summary>
     /// Указывает, что бот добавлен в канал, а не в чат
     /// </summary>
     [JsonPropertyName("is_channel")]
@@ -110,12 +104,6 @@ public record BotRemovedFromChatUpdate : Update
     /// </summary>
     [JsonPropertyName("chat_id")]
     public long ChatId { get; set; }
-
-    /// <summary>
-    /// Пользователь, удаливший бота из чата
-    /// </summary>
-    [JsonPropertyName("user")]
-    public User? User { get; set; }
 
     /// <summary>
     /// Указывает, что бот удалён из канала, а не из чата
