@@ -92,13 +92,50 @@ public class MaxBotClient : IMaxBotClient
 
         if (!response.IsSuccessStatusCode)
         {
+            var (errorCode, errorMessage) = TryParseApiError(responseContent);
             throw new MaxBotClientException(
-                $"HTTP {response.StatusCode}: {responseContent}",
-                response.StatusCode);
+                errorMessage is null
+                    ? $"HTTP {response.StatusCode}: {responseContent}"
+                    : $"HTTP {response.StatusCode}: {errorMessage}",
+                response.StatusCode,
+                errorCode: errorCode);
         }
 
         return JsonSerializer.Deserialize<T>(responseContent, DeserializeOptions)
             ?? throw new InvalidOperationException("Не удалось десериализовать ответ");
+    }
+
+    private static (string? ErrorCode, string? ErrorMessage) TryParseApiError(string responseContent)
+    {
+        if (string.IsNullOrWhiteSpace(responseContent))
+            return (null, null);
+
+        try
+        {
+            using var document = JsonDocument.Parse(responseContent);
+            var root = document.RootElement;
+
+            string? errorCode = null;
+            string? errorMessage = null;
+
+            if (root.TryGetProperty("code", out var codeProperty) &&
+                codeProperty.ValueKind == JsonValueKind.String)
+            {
+                errorCode = codeProperty.GetString();
+            }
+
+            if (root.TryGetProperty("message", out var messageProperty) &&
+                messageProperty.ValueKind == JsonValueKind.String)
+            {
+                errorMessage = messageProperty.GetString();
+            }
+
+            return (errorCode, errorMessage);
+        }
+        catch (JsonException)
+        {
+            return (null, null);
+        }
     }
 
     public async Task<User> GetMeAsync(CancellationToken cancellationToken = default)
@@ -618,11 +655,14 @@ public class MaxBotClient : IMaxBotClient
         );
     }
 
-    public async Task<BaseResponse> AddChatMemberAsync(AddChatMemberRequest request, CancellationToken cancellationToken = default)
+    public async Task<AddChatMembersResponse> AddChatMemberAsync(AddChatMemberRequest request, CancellationToken cancellationToken = default)
     {
-        return await SendRequestAsync<BaseResponse>(
+        ArgumentNullException_ThrowIfNull(request);
+        request.Validate();
+
+        return await SendRequestAsync<AddChatMembersResponse>(
             HttpMethod.Post,
-            $"/chats/{request.ChatId.ToString()}/members",
+            $"/chats/{request.ChatId.ToString(CultureInfo.InvariantCulture)}/members",
             request,
             cancellationToken
         );

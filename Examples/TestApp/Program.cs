@@ -388,9 +388,13 @@ try
         UserIds = [C_TEST_USER_ID],
     });
 
-    if (isAdded != null && isAdded.Success)
+    if (isAdded.Success)
     {
         TempSession.Write("Пользователь успешно добавлен в чат");
+    }
+    else
+    {
+        TempSession.Write($"AddChatMemberAsync неуспешен: code={isAdded.Code}, message={isAdded.Message}, failed_user_ids={string.Join(",", isAdded.FailedUserIds ?? [])}");
     }
 
     TempSession.Write("Вызываем DeleteChatMemberAsync...");

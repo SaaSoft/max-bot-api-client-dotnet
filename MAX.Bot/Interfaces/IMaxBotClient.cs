@@ -65,8 +65,7 @@ public interface IMaxBotClient
     Task<GetSubscriptionsResponse> GetSubscriptionsAsync(CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// Подписаться на обновления о новых событиях через Webhook.
-    /// Также используется вместо устаревшего GET /chats: подпишитесь на bot_added/bot_removed и храните chat_id на своей стороне.
+    /// Подписаться на обновления о новых событиях через Webhook
     /// </summary>
     /// <param name="request">Запрос на настройку подписки Webhook</param>
     /// <param name="cancellationToken">Токен отмены операции</param>
@@ -273,12 +272,12 @@ public interface IMaxBotClient
     Task<BaseResponse> DeleteChatMemberAsync(DeleteChatMemberRequest request, CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// Добавить участника в чат
+    /// Добавить участников в чат
     /// </summary>
-    /// <param name="request">Запрос на добавление участника</param>
+    /// <param name="request">Запрос на добавление участников</param>
     /// <param name="cancellationToken">Токен отмены операции</param>
-    /// <returns>Базовый ответ операции</returns>
-    Task<BaseResponse> AddChatMemberAsync(AddChatMemberRequest request, CancellationToken cancellationToken = default);
+    /// <returns>Результат добавления участников</returns>
+    Task<AddChatMembersResponse> AddChatMemberAsync(AddChatMemberRequest request, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Загрузить файл и получить токен вложения
